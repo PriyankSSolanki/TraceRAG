@@ -15,6 +15,9 @@ class Page:
     publication_date: str | None = None
     section_heading: str | None = None
 
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
 
 @dataclass(slots=True)
 class Chunk:
@@ -34,7 +37,7 @@ class Chunk:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, value: dict[str, Any]) -> "Chunk":
+    def from_dict(cls, value: dict[str, Any]) -> Chunk:
         allowed = cls.__dataclass_fields__.keys()
         return cls(**{key: value[key] for key in allowed if key in value})
 
@@ -68,3 +71,4 @@ class EvaluationQuestion:
     review_status: str = "needs_review"
     reviewer: str | None = None
     notes: str | None = None
+

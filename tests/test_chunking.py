@@ -20,3 +20,4 @@ def test_chunking_rejects_invalid_overlap():
         pass
     else:
         raise AssertionError("Expected invalid overlap to be rejected")
+

@@ -93,3 +93,4 @@ def compare_failure_modes(results_by_strategy: dict[str, list[dict]]) -> list[di
                        "mrr_by_strategy": values,
                        "no_relevant_result": all(value == 0 for value in values.values())})
     return output
+

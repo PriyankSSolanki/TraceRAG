@@ -19,3 +19,4 @@ def evidence_context(results: list[SearchResult]) -> str:
         + f"\n{result.chunk.text}"
         for i, result in enumerate(results, 1)
     )
+

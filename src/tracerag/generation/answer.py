@@ -47,3 +47,4 @@ def answer_question(question: str, results: list[SearchResult],
                 "citations": [format_citation(result) for result in results]}
     answer = provider.answer(question, evidence_context(results))
     return {"answer": answer, "citations": [format_citation(result) for result in results]}
+

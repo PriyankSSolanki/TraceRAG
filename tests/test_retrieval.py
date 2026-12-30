@@ -58,3 +58,4 @@ def test_dense_faiss_search_with_isolated_model(monkeypatch):
     retriever = DenseRetriever([chunk("a", "licence requirements"), chunk("b", "milk rules")], "fake")
     assert retriever.search("licence", 1)[0].chunk.chunk_id == "a"
 
+

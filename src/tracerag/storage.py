@@ -26,3 +26,4 @@ def load_chunks(path: str | Path) -> list[Chunk]:
 
 def load_pages(path: str | Path) -> list[Page]:
     return [Page(**row) for row in load_jsonl(path)]
+

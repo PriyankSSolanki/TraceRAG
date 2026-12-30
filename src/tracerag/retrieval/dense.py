@@ -51,7 +51,7 @@ class DenseRetriever:
         }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     @classmethod
-    def load(cls, directory: str | Path) -> "DenseRetriever":
+    def load(cls, directory: str | Path) -> DenseRetriever:
         import faiss
         from sentence_transformers import SentenceTransformer
 
@@ -64,3 +64,4 @@ class DenseRetriever:
         instance.model = SentenceTransformer(instance.model_name)
         instance.index = faiss.read_index(str(path / "dense.faiss"))
         return instance
+

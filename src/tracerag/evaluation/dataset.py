@@ -23,3 +23,4 @@ def save_questions(path: str | Path, questions: list[EvaluationQuestion]) -> Non
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("\n".join(json.dumps(asdict(question), ensure_ascii=False)
                                   for question in questions) + "\n", encoding="utf-8")
+

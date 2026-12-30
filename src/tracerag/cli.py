@@ -15,7 +15,7 @@ from tracerag.evaluation.dataset import load_questions
 from tracerag.evaluation.metrics import compare_failure_modes, evaluate_retriever
 from tracerag.ingestion.pdf import extract_pdf, extract_text_file
 from tracerag.ingestion.sources import download_sources
-from tracerag.models import Chunk, Page
+from tracerag.models import Page
 from tracerag.retrieval.bm25 import BM25Retriever
 from tracerag.retrieval.dense import DenseRetriever
 from tracerag.retrieval.hybrid import HybridRetriever
@@ -29,16 +29,16 @@ def _config(path: str) -> dict:
 def _read_pages(raw_dir: Path, manifest_path: Path | None) -> list[Page]:
     pages = []
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path and manifest_path.exists() else []
-    by_file = {row["local_path"]: row for row in manifest}
+    by_file = {row["local_path"]: row for row in manifest if row.get("local_path")}
     for path in sorted(raw_dir.rglob("*")):
         if path.suffix.casefold() not in {".pdf", ".txt"}:
             continue
         row = by_file.get(path.name, {})
         doc_id = row.get("document_id", path.stem)
         name = row.get("name", path.stem.replace("_", " "))
-        metadata = dict(document_id=doc_id, document_name=name,
-                        source_url=row.get("download_url") or row.get("source_url"),
-                        version=row.get("version"), publication_date=row.get("publication_date"))
+        metadata = {"document_id": doc_id, "document_name": name,
+                    "source_url": row.get("download_url") or row.get("source_url"),
+                    "version": row.get("version"), "publication_date": row.get("publication_date")}
         if path.suffix.casefold() == ".pdf":
             extracted, ocr_pages = extract_pdf(path, **metadata)
             pages.extend(extracted)
@@ -121,3 +121,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

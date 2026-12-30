@@ -9,11 +9,11 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tracerag.citations import format_citation  # noqa: E402
-from tracerag.retrieval.bm25 import BM25Retriever  # noqa: E402
-from tracerag.retrieval.dense import DenseRetriever  # noqa: E402
-from tracerag.retrieval.hybrid import HybridRetriever  # noqa: E402
-from tracerag.storage import load_chunks  # noqa: E402
+from tracerag.citations import format_citation
+from tracerag.retrieval.bm25 import BM25Retriever
+from tracerag.retrieval.dense import DenseRetriever
+from tracerag.retrieval.hybrid import HybridRetriever
+from tracerag.storage import load_chunks
 
 
 @st.cache_resource
@@ -71,3 +71,4 @@ else:
 
 st.divider()
 st.caption("Answer generation is optional and is not enabled in this no-key setup.")
+

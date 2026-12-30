@@ -35,3 +35,4 @@ class HybridRetriever:
             "bm25": self.bm25.search(query, candidate_k),
             "dense": self.dense.search(query, candidate_k),
         }, rrf_k=self.rrf_k, top_k=top_k)
+

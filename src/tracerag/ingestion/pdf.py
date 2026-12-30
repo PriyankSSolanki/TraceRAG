@@ -5,7 +5,10 @@ from pathlib import Path
 
 from tracerag.models import Page
 
-HEADING = re.compile(r"^\s*(?:CHAPTER\s+[\w.-]+|\d+(?:\.\d+)*[.)]?\s+[^\n]{2,120})\s*$", re.I)
+HEADING = re.compile(
+    r"^\s*(?:CHAPTER\s+[\w.-]+|\d+(?:\.\d+)*[.)]?\s+[^\n]{2,120})\s*$",
+    re.IGNORECASE,
+)
 
 
 def extract_pdf(
@@ -14,11 +17,11 @@ def extract_pdf(
     publication_date: str | None = None,
 ) -> tuple[list[Page], list[int]]:
     """Extract one-based page text. Returns pages plus page numbers needing OCR."""
-    import fitz
+    import pymupdf
 
     pages: list[Page] = []
     ocr_needed: list[int] = []
-    with fitz.open(path) as document:
+    with pymupdf.open(path) as document:
         current_heading: str | None = None
         for index, pdf_page in enumerate(document, start=1):
             text = pdf_page.get_text("text") or ""
@@ -42,3 +45,4 @@ def extract_text_file(
 ) -> list[Page]:
     text = Path(path).read_text(encoding="utf-8")
     return [Page(document_id, document_name, 1, text, source_url, version, publication_date)]
+

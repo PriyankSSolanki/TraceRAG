@@ -12,3 +12,4 @@ def normalize_text(text: str) -> str:
 
 def tokenize(text: str) -> list[str]:
     return re.findall(r"[\w]+(?:[./-][\w]+)*", normalize_text(text))
+

@@ -47,7 +47,7 @@ The initial template is not a benchmark set. Build the requested 50–100 review
 tracerag evaluate
 ```
 
-Each run writes a timestamped JSON report to `reports/` containing the retrieval configuration, corpus chunk count, aggregate and per-query metrics, and failure categories. Add a corpus version or hash to experiment records when changing the corpus so comparisons use the same snapshot.
+Each run writes a timestamped JSON report to `reports/` containing the retrieval configuration, a SHA-256 hash of the chunk corpus and evaluation dataset, Python/platform details, aggregate and per-query metrics, and failure categories. The configured embedding model and random seed are recorded with the run.
 
 ## Architecture
 
@@ -71,6 +71,7 @@ tests/             synthetic unit fixtures
 
 - The Git repository contains no regulatory PDFs; fetch them locally with the source command.
 - The dataset template has no verified questions yet, so benchmark metrics are not claimed until labels are reviewed.
-- The FSSAI downloader selects PDFs from official landing pages using link text. Review the generated manifest, especially for product standards with chapter-wise compendia.
+- Some FSSAI pages load attachments dynamically. The downloader records those entries as `needs_manual_download` instead of silently choosing a file. Review the generated manifest and fetch those official files manually; product standards can be chapter-wise.
 - Embedding model files are fetched by Sentence Transformers on first use and cached by that library; no model weights are committed.
 - OCR and answer generation are optional and currently require user-supplied OCR text or provider credentials respectively.
+

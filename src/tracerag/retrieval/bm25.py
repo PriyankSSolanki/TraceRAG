@@ -18,3 +18,4 @@ class BM25Retriever:
         order = sorted(range(len(scores)), key=lambda i: (-float(scores[i]), i))[:top_k]
         return [SearchResult(self.chunks[i], float(scores[i]), rank, "bm25")
                 for rank, i in enumerate(order, 1)]
+

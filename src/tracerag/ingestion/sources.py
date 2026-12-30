@@ -56,7 +56,13 @@ def download_sources(catalog_path: str | Path, raw_dir: str | Path) -> list[dict
     for record in catalog:
         if not record.get("download", False):
             continue
-        for number, (pdf_url, basename) in enumerate(_pdf_urls(record, session), 1):
+        try:
+            pdfs = _pdf_urls(record, session)
+        except (ValueError, requests.RequestException) as error:
+            manifest.append({**record, "download_status": "needs_manual_download",
+                             "download_note": str(error)})
+            continue
+        for number, (pdf_url, basename) in enumerate(pdfs, 1):
             response = session.get(pdf_url, timeout=90)
             response.raise_for_status()
             filename = f"{record['document_id']}-{number:02d}-{basename}"
@@ -67,3 +73,4 @@ def download_sources(catalog_path: str | Path, raw_dir: str | Path) -> list[dict
     (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
                                             encoding="utf-8")
     return manifest
+
